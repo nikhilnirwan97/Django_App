@@ -1,0 +1,150 @@
+{% extends 'rides/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Contact Hero -->
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <span class="badge badge-accent"><i class="fa-solid fa-headset"></i> 24x7 Support Desk</span>
+        <h1 class="page-title">We're Here to Help You 24x7</h1>
+        <p class="page-subtitle">
+            Have a question about a ride, lost an item, need emergency safety support, or have feedback? Reach out to our dedicated support team anytime.
+        </p>
+    </div>
+</section>
+
+<!-- Contact Info Grid & Form -->
+<section class="section">
+    <div class="container">
+        <!-- Contact Cards Row -->
+        <div class="contact-cards-grid">
+            <div class="contact-info-card emergency-card">
+                <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Emergency Safety Desk</h3>
+                <p>For immediate in-trip assistance, urgent safety concerns, or accident reports.</p>
+                <div class="contact-number text-accent">080-67350900 / 112</div>
+                <span class="badge-mini">Available 24x7</span>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="card-icon"><i class="fa-solid fa-headset"></i></div>
+                <h3>Ride & Booking Support</h3>
+                <p>For queries regarding billing, fare differences, booking cancellations, or lost items.</p>
+                <div class="contact-number">support@olacabs.com</div>
+                <span class="badge-mini">Avg response: 15 mins</span>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="card-icon"><i class="fa-solid fa-building"></i></div>
+                <h3>Ola Corporate Headquarters</h3>
+                <p>Regent Insignia, #414, 3rd Block, Koramangala, Bengaluru, Karnataka - 560034</p>
+                <div class="contact-number">+91 (80) 3355 3355</div>
+                <span class="badge-mini">Mon - Sat (9am - 7pm)</span>
+            </div>
+        </div>
+
+        <!-- Contact Form & FAQs Grid -->
+        <div class="contact-main-grid mt-5">
+            <!-- Contact Form -->
+            <div class="contact-form-card">
+                <h2 class="form-card-title"><i class="fa-solid fa-envelope text-accent"></i> Send Us a Message</h2>
+                <p class="form-card-desc">Fill in your details below and our customer support team will get back to you promptly.</p>
+
+                <form method="POST" action="{% url 'contact' %}" class="ola-form">
+                    {% csrf_token %}
+
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="{{ form.name.id_for_label }}">Full Name <span class="required">*</span></label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <span class="error-msg">{{ form.name.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="{{ form.email.id_for_label }}">Email Address <span class="required">*</span></label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <span class="error-msg">{{ form.email.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                            {{ form.phone }}
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="{{ form.subject.id_for_label }}">Subject <span class="required">*</span></label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                            <span class="error-msg">{{ form.subject.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.message.id_for_label }}">Message Details <span class="required">*</span></label>
+                        {{ form.message }}
+                        {% if form.message.errors %}
+                        <span class="error-msg">{{ form.message.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Support Request
+                    </button>
+                </form>
+            </div>
+
+            <!-- FAQs Accordion -->
+            <div class="faq-container">
+                <h2 class="form-card-title"><i class="fa-solid fa-circle-question text-accent"></i> Frequently Asked Questions</h2>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>How does the 4-digit Ride OTP work?</h4>
+                            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>When your driver arrives, an exclusive 4-digit OTP is generated on your screen. Share this with the driver; the ride and meter cannot start without entering the correct OTP into the driver partner app.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>What happens if I leave an item behind in a cab?</h4>
+                            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Go to "My Bookings", select the completed ride, and click "Contact Driver" or email us at support@olacabs.com with your Booking ID. Our team will coordinate with your driver to retrieve your belongings.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Are there cancellation charges?</h4>
+                            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can cancel any booking free of charge within 5 minutes of driver assignment. After 5 minutes or if the driver has already arrived at your doorstep, a nominal compensation fee may apply.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>What payment methods are supported?</h4>
+                            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We accept all major UPI applications (Google Pay, PhonePe, Paytm, BHIM), Credit/Debit cards, Ola Money, and cash payments directly to the driver.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

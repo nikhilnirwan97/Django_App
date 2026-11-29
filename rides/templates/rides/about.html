@@ -1,0 +1,59 @@
+{% extends 'rides/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container text-center">
+        <h1 class="page-title">About Polo Cabs</h1>
+        <p class="page-subtitle">Simple, straightforward, and reliable urban transportation.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="about-container">
+            <div class="simple-card">
+                <h2>Our Mission</h2>
+                <p class="lead-text mt-2">
+                    Polo was created with one simple goal: to make hailing a cab fast, trustworthy, and affordable for everyone in the city.
+                </p>
+                <p class="mt-2">
+                    Instead of complicated surge algorithms and confusing booking steps, Polo provides clean cars, honest metered fares, and polite driver partners. Whether you need a solo bike ride to beat rush hour or a comfortable sedan for family travel, Polo has you covered.
+                </p>
+
+                <div class="commitments-grid mt-4">
+                    <div class="commit-item">
+                        <i class="fa-solid fa-hand-holding-dollar text-accent"></i>
+                        <h4>Affordable Fares</h4>
+                        <p>Transparent base fare and per-kilometer rates with zero hidden charges.</p>
+                    </div>
+                    <div class="commit-item">
+                        <i class="fa-solid fa-shield-check text-accent"></i>
+                        <h4>Driver Verification</h4>
+                        <p>All driver partners undergo strict identity verification and driving record checks.</p>
+                    </div>
+                    <div class="commit-item">
+                        <i class="fa-solid fa-sparkles text-accent"></i>
+                        <h4>Clean & Maintained Fleet</h4>
+                        <p>Vehicles undergo routine inspection to ensure a pleasant, air-conditioned journey.</p>
+                    </div>
+                </div>
+
+                <div class="contact-box mt-5">
+                    <h3>Need Assistance?</h3>
+                    <p>Have questions about your booking or feedback? Reach out to our team:</p>
+                    <div class="contact-methods mt-2">
+                        <span><i class="fa-solid fa-envelope text-accent"></i> Email: support@polocabs.com</span>
+                        <span class="ml-3"><i class="fa-solid fa-phone text-accent"></i> Helpline: 1800-120-POLO</span>
+                    </div>
+                </div>
+
+                <div class="about-actions mt-4 text-center">
+                    <a href="{% url 'services' %}" class="btn btn-outline btn-lg">Explore Rides</a>
+                    <a href="{% url 'book_ride' %}" class="btn btn-primary btn-lg ml-2">Book a Cab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

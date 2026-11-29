@@ -1,0 +1,90 @@
+{% extends 'rides/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+    <div class="container">
+        <ul class="breadcrumbs">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><i class="fa-solid fa-chevron-right separator"></i></li>
+            <li class="active">Book a Cab</li>
+        </ul>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="booking-wrapper">
+            <div class="simple-card">
+                <div class="text-center mb-4">
+                    <h1 class="page-title">Book Your Polo Cab</h1>
+                    <p class="text-muted">Enter your trip details below for quick doorstep pickup.</p>
+                </div>
+
+                <form method="POST" action="{% url 'book_ride' %}" class="simple-form" id="bookingPageForm">
+                    {% csrf_token %}
+
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="{{ form.passenger_name.id_for_label }}">Full Name <span class="required">*</span></label>
+                            {{ form.passenger_name }}
+                            {% if form.passenger_name.errors %}
+                            <span class="error-msg">{{ form.passenger_name.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="{{ form.passenger_phone.id_for_label }}">Phone Number <span class="required">*</span></label>
+                            {{ form.passenger_phone }}
+                            {% if form.passenger_phone.errors %}
+                            <span class="error-msg">{{ form.passenger_phone.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.ride_category.id_for_label }}">Choose Cab Type <span class="required">*</span></label>
+                        {{ form.ride_category }}
+                        {% if form.ride_category.errors %}
+                        <span class="error-msg">{{ form.ride_category.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="{{ form.pickup_location.id_for_label }}">Pickup Location <span class="required">*</span></label>
+                            {{ form.pickup_location }}
+                            {% if form.pickup_location.errors %}
+                            <span class="error-msg">{{ form.pickup_location.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="{{ form.drop_location.id_for_label }}">Drop Destination <span class="required">*</span></label>
+                            {{ form.drop_location }}
+                            {% if form.drop_location.errors %}
+                            <span class="error-msg">{{ form.drop_location.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.distance_km.id_for_label }}">Estimated Distance (km) <span class="required">*</span></label>
+                        {{ form.distance_km }}
+                        {% if form.distance_km.errors %}
+                        <span class="error-msg">{{ form.distance_km.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="fare-estimate-strip mt-3 mb-3">
+                        <span>Estimated Total:</span>
+                        <strong class="estimate-amount" id="bookEstimatePrice">Calculating...</strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        <i class="fa-solid fa-check"></i> Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

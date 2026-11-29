@@ -1,0 +1,56 @@
+{% extends 'rides/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="simple-card auth-card">
+            <div class="text-center mb-4">
+                <a href="{% url 'home' %}" class="brand-logo justify-center">
+                    <span class="logo-circle"><i class="fa-solid fa-car-side"></i></span>
+                    <span class="logo-text" style="color: var(--text-primary);">polo<span class="logo-accent">.</span></span>
+                </a>
+                <h2 class="auth-title mt-2">Log In to Polo</h2>
+                <p class="text-muted" style="font-size: 0.9rem;">Sign in to quickly book and manage your rides.</p>
+            </div>
+
+            <form method="POST" action="{% url 'login' %}" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="form-alert-error">
+                    {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                    <span class="error-msg">{{ form.username.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                    {% if form.password.errors %}
+                    <span class="error-msg">{{ form.password.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg mt-3">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="auth-footer mt-4 text-center">
+                <p>Don't have an account? <a href="{% url 'signup' %}" class="text-accent font-bold">Sign Up</a></p>
+                <p class="mt-2"><a href="{% url 'home' %}" class="text-muted"><i class="fa-solid fa-arrow-left"></i> Return to Home</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

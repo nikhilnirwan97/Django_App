@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title|default:"Polo - Simple & Affordable Cabs" }}</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'rides/css/style.css' %}">
+</head>
+<body>
+    <!-- Site Header -->
+    <header class="site-header">
+        <div class="container header-content">
+            <!-- Brand Logo -->
+            <a href="{% url 'home' %}" class="brand-logo" title="Polo - Return to Home">
+                <span class="logo-circle"><i class="fa-solid fa-car-side"></i></span>
+                <span class="logo-text">polo<span class="logo-accent">.</span></span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="main-nav" id="mainNav">
+                <ul class="nav-links">
+                    <li>
+                        <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                            <i class="fa-solid fa-house nav-icon"></i> Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'services' %}" class="{% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name == 'ride_detail' %}active{% endif %}">
+                            <i class="fa-solid fa-taxi nav-icon"></i> Rides
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'book_ride' %}" class="{% if request.resolver_match.url_name == 'book_ride' %}active{% endif %}">
+                            <i class="fa-solid fa-calendar-check nav-icon"></i> Book a Cab
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                            <i class="fa-solid fa-circle-info nav-icon"></i> About Us
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Auth Buttons -->
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                    <span class="user-greeting">Hi, {{ user.first_name|default:user.username }}</span>
+                    <a href="{% url 'logout' %}" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-ghost btn-sm">Log In</a>
+                    <a href="{% url 'signup' %}" class="btn btn-primary btn-sm">Sign Up</a>
+                {% endif %}
+                <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Global Messages / Alerts -->
+    {% if messages %}
+    <div class="container message-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            <div class="alert-text">{{ message }}</div>
+            <button class="alert-close" onclick="this.parentElement.remove();">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <a href="{% url 'home' %}" class="brand-logo footer-logo">
+                    <span class="logo-circle"><i class="fa-solid fa-car-side"></i></span>
+                    <span class="logo-text">polo<span class="logo-accent">.</span></span>
+                </a>
+                <p class="footer-desc">
+                    Polo is a simple and reliable ride booking platform designed for quick, comfortable, and affordable daily commutes.
+                </p>
+            </div>
+
+            <div class="footer-right">
+                <div class="footer-nav">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'services' %}">Our Rides</a></li>
+                        <li><a href="{% url 'book_ride' %}">Book a Cab</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav">
+                    <h4>Account</h4>
+                    <ul>
+                        {% if user.is_authenticated %}
+                            <li><a href="{% url 'book_ride' %}">Book a Ride</a></li>
+                            <li><a href="{% url 'logout' %}">Log Out</a></li>
+                        {% else %}
+                            <li><a href="{% url 'login' %}">Log In</a></li>
+                            <li><a href="{% url 'signup' %}">Sign Up</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Polo Cabs. Built with Django. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="{% static 'rides/js/main.js' %}"></script>
+</body>
+</html>

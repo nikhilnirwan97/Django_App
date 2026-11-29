@@ -1,0 +1,157 @@
+{% extends 'rides/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container hero-container">
+        <div class="hero-text">
+            <span class="badge badge-accent">Reliable City Mobility</span>
+            <h1 class="hero-title">Cab Rides Made <span class="text-accent">Simple & Affordable</span> with Polo.</h1>
+            <p class="hero-subtitle">
+                Book a clean, comfortable, and budget-friendly cab in seconds. Transparent rates, verified drivers, and zero surprises.
+            </p>
+            <div class="hero-buttons">
+                <a href="{% url 'services' %}" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-taxi"></i> Explore Our Rides
+                </a>
+                <a href="{% url 'book_ride' %}" class="btn btn-outline-light btn-lg">
+                    <i class="fa-solid fa-calendar-check"></i> Book Instantly
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Booking & Estimate Card -->
+        <div class="hero-card">
+            <h3><i class="fa-solid fa-route text-accent"></i> Quick Fare Estimate</h3>
+            <p class="hero-card-desc">Check your estimated trip fare before booking.</p>
+
+            <form action="{% url 'book_ride' %}" method="GET" class="estimate-form" id="homeEstimateForm">
+                <div class="form-group">
+                    <label for="pickupInput">Pickup Location</label>
+                    <input type="text" id="pickupInput" name="pickup" placeholder="e.g., Central Station" required class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="dropInput">Drop Location</label>
+                    <input type="text" id="dropInput" name="drop" placeholder="e.g., Tech Park / City Center" required class="form-input">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="rideSelect">Cab Category</label>
+                        <select name="ride" id="rideSelect" class="form-input" required>
+                            {% for cat in categories %}
+                            <option value="{{ cat.slug }}" data-base="{{ cat.base_fare }}" data-rate="{{ cat.per_km_rate }}">
+                                {{ cat.name }} (₹{{ cat.base_fare|floatformat:0 }} + ₹{{ cat.per_km_rate|floatformat:0 }}/km)
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="distanceInput">Distance (km)</label>
+                        <input type="number" id="distanceInput" name="distance" min="1" max="100" value="6" step="0.5" class="form-input" required>
+                    </div>
+                </div>
+
+                <!-- Live Calculated Estimate -->
+                <div class="fare-box">
+                    <span class="fare-label">Estimated Fare</span>
+                    <span class="fare-value" id="previewFareAmount">₹122</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg mt-3">
+                    Continue to Book &rarr;
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Rides Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Popular Polo Rides</h2>
+            <p class="section-subtitle">Choose the perfect ride for your trip, budget, and group size.</p>
+        </div>
+
+        <div class="rides-grid">
+            {% for cat in categories %}
+            <div class="ride-card">
+                <div class="ride-card-top">
+                    <div class="ride-icon"><i class="fa-solid fa-{{ cat.icon_name }}"></i></div>
+                    <span class="capacity-tag"><i class="fa-solid fa-user"></i> {{ cat.capacity }} Seats</span>
+                </div>
+
+                <h3 class="ride-title">{{ cat.name }}</h3>
+                <span class="ride-type">{{ cat.vehicle_type }}</span>
+                <p class="ride-desc">{{ cat.subtitle }}</p>
+
+                <div class="ride-pricing">
+                    <div>
+                        <span class="price-label">Base Fare</span>
+                        <strong class="price-number">₹{{ cat.base_fare|floatformat:0 }}</strong>
+                    </div>
+                    <div class="price-separator"></div>
+                    <div>
+                        <span class="price-label">Per Km Rate</span>
+                        <strong class="price-number">₹{{ cat.per_km_rate|floatformat:0 }}</strong>
+                    </div>
+                </div>
+
+                <div class="card-btn-row">
+                    <a href="{% url 'ride_detail' cat.slug %}" class="btn btn-outline btn-sm flex-1">
+                        View Details
+                    </a>
+                    <a href="{% url 'book_ride' %}?ride={{ cat.slug }}" class="btn btn-primary btn-sm flex-1">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Polo Section -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose Polo?</h2>
+            <p class="section-subtitle">We keep city transportation easy, predictable, and stress-free.</p>
+        </div>
+
+        <div class="features-row">
+            <div class="feature-box">
+                <div class="f-icon"><i class="fa-solid fa-wallet"></i></div>
+                <h3>Transparent Pricing</h3>
+                <p>No unexpected hidden fees. You see your base rate and per-kilometer charge upfront before you confirm.</p>
+            </div>
+            <div class="feature-box">
+                <div class="f-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Verified Safe Rides</h3>
+                <p>Every driver partner is background-checked and committed to polite, defensive, and secure driving.</p>
+            </div>
+            <div class="feature-box">
+                <div class="f-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Quick Doorstep Pickup</h3>
+                <p>Our fleet is distributed across major city hubs so your ride arrives at your location in minutes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Simple CTA -->
+<section class="cta-banner">
+    <div class="container text-center">
+        <h2>Ready to travel with Polo?</h2>
+        <p class="mb-3">Explore our fleet or book your ride in less than a minute.</p>
+        <div class="cta-actions">
+            <a href="{% url 'book_ride' %}" class="btn btn-primary btn-lg">Book a Cab Now</a>
+            <a href="{% url 'services' %}" class="btn btn-outline-light btn-lg ml-2">Browse All Rides</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends 'rides/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+    <div class="container">
+        <ul class="breadcrumbs">
+            <li><a href="{% url 'home' %}"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><i class="fa-solid fa-chevron-right separator"></i></li>
+            <li class="active">My Bookings</li>
+        </ul>
+    </div>
+</div>
+
+<section class="section py-4">
+    <div class="container">
+        <div class="bookings-page-header">
+            <div>
+                <span class="badge badge-accent"><i class="fa-solid fa-clock-rotate-left"></i> Trip Activity</span>
+                <h1 class="page-title mt-1">My Ola Bookings</h1>
+                <p class="page-subtitle">Track your live trip status, view your secret 4-digit Ride Start OTP, and access trip receipts.</p>
+            </div>
+            <div>
+                <a href="{% url 'book_ride' %}" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> Book Another Ride
+                </a>
+            </div>
+        </div>
+
+        <div class="bookings-list mt-4">
+            {% for booking in bookings %}
+            <div class="booking-ticket-card animate-fade-in">
+                <!-- Top Bar: Booking ID & Status -->
+                <div class="ticket-header">
+                    <div class="ticket-id-group">
+                        <span class="ticket-id">{{ booking.booking_id }}</span>
+                        <span class="ticket-time"><i class="fa-regular fa-clock"></i> Booked on {{ booking.created_at|date:"M d, Y - h:i A" }}</span>
+                    </div>
+                    <div class="ticket-status-group">
+                        {% if booking.status == 'CONFIRMED' %}
+                            <span class="status-badge status-confirmed"><i class="fa-solid fa-circle-check"></i> Confirmed</span>
+                        {% elif booking.status == 'DRIVER_ASSIGNED' %}
+                            <span class="status-badge status-assigned"><i class="fa-solid fa-car-side"></i> Driver Assigned</span>
+                        {% elif booking.status == 'IN_TRANSIT' %}
+                            <span class="status-badge status-transit"><i class="fa-solid fa-route"></i> In Progress</span>
+                        {% elif booking.status == 'COMPLETED' %}
+                            <span class="status-badge status-completed"><i class="fa-solid fa-flag-checkered"></i> Completed</span>
+                        {% elif booking.status == 'CANCELLED' %}
+                            <span class="status-badge status-cancelled"><i class="fa-solid fa-ban"></i> Cancelled</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="ticket-body-grid">
+                    <!-- Ride Details -->
+                    <div class="ticket-ride-info">
+                        <div class="ride-category-badge">
+                            <i class="fa-solid fa-{{ booking.ride_category.icon_name }} text-accent"></i>
+                            <strong>{{ booking.ride_category.name }}</strong>
+                            <small>({{ booking.ride_category.vehicle_type }})</small>
+                        </div>
+
+                        <!-- 4 Digit OTP Box -->
+                        {% if booking.status != 'CANCELLED' and booking.status != 'COMPLETED' %}
+                        <div class="otp-highlight-box">
+                            <div class="otp-label"><i class="fa-solid fa-key"></i> Ride Start OTP</div>
+                            <div class="otp-number">{{ booking.otp_code }}</div>
+                            <small class="otp-instruction">Share only with your driver when vehicle arrives.</small>
+                        </div>
+                        {% endif %}
+
+                        <div class="driver-info-box mt-3">
+                            <div class="driver-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                            <div>
+                                <strong class="driver-name">{{ booking.driver_name }}</strong>
+                                <span class="vehicle-no"><i class="fa-solid fa-car"></i> {{ booking.vehicle_number }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Route Details -->
+                    <div class="ticket-route-info">
+                        <div class="route-point">
+                            <i class="fa-solid fa-circle-dot text-accent route-icon"></i>
+                            <div>
+                                <span class="route-label">Pickup Location</span>
+                                <strong class="route-val">{{ booking.pickup_location }}</strong>
+                                <small class="text-muted"><i class="fa-regular fa-calendar"></i> {{ booking.pickup_time|date:"M d, Y - h:i A" }}</small>
+                            </div>
+                        </div>
+
+                        <div class="route-line-connector"></div>
+
+                        <div class="route-point">
+                            <i class="fa-solid fa-location-dot text-danger route-icon"></i>
+                            <div>
+                                <span class="route-label">Drop Destination</span>
+                                <strong class="route-val">{{ booking.drop_location }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fare and Actions -->
+                    <div class="ticket-fare-info">
+                        <div class="fare-stat">
+                            <span class="fare-stat-label">Estimated Distance</span>
+                            <strong>{{ booking.distance_km }} km</strong>
+                        </div>
+                        <div class="fare-stat mt-2">
+                            <span class="fare-stat-label">Total Fare (GST Inc.)</span>
+                            <span class="fare-total-amount">₹{{ booking.fare|floatformat:0 }}</span>
+                        </div>
+                        <div class="fare-stat mt-2">
+                            <span class="fare-stat-label">Passenger</span>
+                            <span>{{ booking.passenger_name }} ({{ booking.passenger_phone }})</span>
+                        </div>
+
+                        <div class="ticket-action-btns mt-3">
+                            {% if booking.status == 'CONFIRMED' or booking.status == 'DRIVER_ASSIGNED' %}
+                            <form action="{% url 'cancel_booking' booking.booking_id %}" method="POST" onsubmit="return confirm('Are you sure you want to cancel this ride?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger btn-sm btn-block">
+                                    <i class="fa-solid fa-xmark"></i> Cancel Ride
+                                </button>
+                            </form>
+                            {% endif %}
+                            <a href="{% url 'contact' %}" class="btn btn-ghost btn-sm btn-block mt-1">
+                                <i class="fa-solid fa-headset"></i> Need Help with this ride?
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state-card">
+                <i class="fa-solid fa-car-side empty-icon"></i>
+                <h2>No Bookings Found Yet</h2>
+                <p>You haven't booked any rides yet. Choose from our wide fleet of city hatchbacks, sedans, autos, or electric vehicles!</p>
+                <div class="empty-actions mt-3">
+                    <a href="{% url 'book_ride' %}" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-calendar-check"></i> Book Your First Ride
+                    </a>
+                    <a href="{% url 'services' %}" class="btn btn-outline btn-lg ml-2">
+                        Explore Ola Services
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

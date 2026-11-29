@@ -1,0 +1,91 @@
+{% extends 'rides/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container text-center">
+        <h1 class="page-title">Polo Rides & Services</h1>
+        <p class="page-subtitle">Choose from our lineup of clean, comfortable, and affordable cabs.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="rides-grid">
+            {% for cat in categories %}
+            <div class="ride-card">
+                <div class="ride-card-top">
+                    <div class="ride-icon"><i class="fa-solid fa-{{ cat.icon_name }}"></i></div>
+                    <span class="capacity-tag"><i class="fa-solid fa-users"></i> {{ cat.capacity }} Seats</span>
+                </div>
+
+                <h3 class="ride-title">{{ cat.name }}</h3>
+                <span class="ride-type">{{ cat.vehicle_type }}</span>
+                <p class="ride-desc">{{ cat.description }}</p>
+
+                <div class="ride-pricing">
+                    <div>
+                        <span class="price-label">Base Fare</span>
+                        <strong class="price-number">₹{{ cat.base_fare|floatformat:0 }}</strong>
+                    </div>
+                    <div class="price-separator"></div>
+                    <div>
+                        <span class="price-label">Per Km</span>
+                        <strong class="price-number">₹{{ cat.per_km_rate|floatformat:0 }}</strong>
+                    </div>
+                    <div class="price-separator"></div>
+                    <div>
+                        <span class="price-label">Est. 10km</span>
+                        <strong class="price-number text-accent">₹{{ cat.estimate_fare|floatformat:0 }}</strong>
+                    </div>
+                </div>
+
+                <div class="card-btn-row">
+                    <a href="{% url 'ride_detail' cat.slug %}" class="btn btn-outline btn-sm flex-1">
+                        <i class="fa-solid fa-sliders"></i> View Details
+                    </a>
+                    <a href="{% url 'book_ride' %}?ride={{ cat.slug }}" class="btn btn-primary btn-sm flex-1">
+                        <i class="fa-solid fa-calendar-check"></i> Book Now
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Simple Comparison Table -->
+        <div class="table-container mt-5">
+            <h3 class="mb-3"><i class="fa-solid fa-table-list text-accent"></i> Quick Ride Comparison</h3>
+            <div class="table-responsive">
+                <table class="simple-table">
+                    <thead>
+                        <tr>
+                            <th>Ride Option</th>
+                            <th>Vehicle Type</th>
+                            <th>Seats</th>
+                            <th>Base Fare</th>
+                            <th>Rate / Km</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat in categories %}
+                        <tr>
+                            <td><strong>{{ cat.name }}</strong></td>
+                            <td>{{ cat.vehicle_type }}</td>
+                            <td>{{ cat.capacity }}</td>
+                            <td>₹{{ cat.base_fare|floatformat:0 }}</td>
+                            <td>₹{{ cat.per_km_rate|floatformat:0 }}/km</td>
+                            <td>
+                                <a href="{% url 'ride_detail' cat.slug %}" class="btn btn-outline btn-xs">
+                                    Details &rarr;
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

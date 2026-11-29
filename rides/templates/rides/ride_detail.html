@@ -1,0 +1,149 @@
+{% extends 'rides/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+    <div class="container">
+        <ul class="breadcrumbs">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><i class="fa-solid fa-chevron-right separator"></i></li>
+            <li><a href="{% url 'services' %}">Rides</a></li>
+            <li><i class="fa-solid fa-chevron-right separator"></i></li>
+            <li class="active">{{ category.name }}</li>
+        </ul>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="detail-layout">
+            <!-- Left: Info & Booking Form -->
+            <div class="detail-main">
+                <div class="detail-header-card">
+                    <div class="detail-header-top">
+                        <div class="ride-icon-large">
+                            <i class="fa-solid fa-{{ category.icon_name }}"></i>
+                        </div>
+                        <div>
+                            <h1 class="detail-title">{{ category.name }}</h1>
+                            <span class="detail-vehicle">{{ category.vehicle_type }} &bull; {{ category.capacity }} Seats</span>
+                        </div>
+                    </div>
+                    <p class="detail-desc mt-3">{{ category.description }}</p>
+
+                    <div class="specs-row mt-3">
+                        <div class="spec-item">
+                            <span class="spec-label">Base Fare</span>
+                            <strong>₹{{ category.base_fare|floatformat:0 }}</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Rate / Km</span>
+                            <strong>₹{{ category.per_km_rate|floatformat:0 }} / km</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Passenger Capacity</span>
+                            <strong>{{ category.capacity }} Persons</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Booking Form -->
+                <div class="simple-card mt-4">
+                    <h3 class="mb-3"><i class="fa-solid fa-calendar-check text-accent"></i> Book {{ category.name }}</h3>
+                    <form action="{% url 'book_ride' %}" method="POST" class="detail-booking-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="ride_category" value="{{ category.id }}">
+
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Your Name</label>
+                                {{ form.passenger_name }}
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Phone Number</label>
+                                {{ form.passenger_phone }}
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>Pickup Location</label>
+                                {{ form.pickup_location }}
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>Drop Destination</label>
+                                {{ form.drop_location }}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Estimated Distance in Km</label>
+                            {{ form.distance_km }}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-lg mt-2">
+                            Confirm & Book {{ category.name }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right: Dynamic Fare Calculator & Other Rides -->
+            <div class="detail-sidebar">
+                <!-- Fare Calculator -->
+                <div class="simple-card">
+                    <h3><i class="fa-solid fa-calculator text-accent"></i> Fare Calculator</h3>
+                    <p class="text-muted mb-3" style="font-size: 0.85rem;">Adjust distance to calculate your trip fare.</p>
+
+                    <div class="form-group">
+                        <label for="detailDistanceInput">Distance: <strong id="calcDistanceDisplay">6.0</strong> km</label>
+                        <input type="range" id="detailDistanceSlider" min="1" max="60" step="0.5" value="6" class="custom-slider">
+                    </div>
+
+                    <div class="calc-box">
+                        <div class="calc-row">
+                            <span>Base Fare:</span>
+                            <span>₹{{ category.base_fare|floatformat:2 }}</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Distance (<span id="calcDistKm">6.0</span> km &times; ₹{{ category.per_km_rate|floatformat:0 }}):</span>
+                            <span>₹<span id="calcDistCost">84.00</span></span>
+                        </div>
+                        <div class="calc-total">
+                            <span>Total Fare:</span>
+                            <strong class="total-price" id="calcTotalCost">₹134.00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Rides -->
+                <div class="simple-card mt-4">
+                    <h4 class="mb-3">Other Polo Rides</h4>
+                    <ul class="other-rides-list">
+                        {% for other in other_categories %}
+                        <li>
+                            <a href="{% url 'ride_detail' other.slug %}" class="other-ride-link">
+                                <i class="fa-solid fa-{{ other.icon_name }} text-accent"></i>
+                                <div>
+                                    <strong>{{ other.name }}</strong>
+                                    <small>{{ other.vehicle_type }} &bull; ₹{{ other.base_fare|floatformat:0 }} base</small>
+                                </div>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <a href="{% url 'services' %}" class="btn btn-outline btn-sm btn-block mt-3">
+                        View All Rides &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    window.POLO_BASE_FARE = {{ category.base_fare }};
+    window.POLO_KM_RATE = {{ category.per_km_rate }};
+</script>
+{% endblock %}
